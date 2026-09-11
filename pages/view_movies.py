@@ -28,7 +28,7 @@ else:
     if genre_filter != "All":
         df = df[df["genre"] == genre_filter]
 
-    st.dataframe(df[["title", "content_type", "genre", "times_watched", "watch_status", "episodes_watched", "total_episodes"]])
+    st.dataframe(df[["title", "content_type", "genre", "times_watched", "watch_status", "episodes_watched", "total_episodes", "event_date"]])
     st.subheader("Totals")
     
     # Filtering out by types of content, Movies/Series/Books
