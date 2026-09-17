@@ -21,7 +21,7 @@ if type_of_content == ContentType.MOVIE.value:
 elif type_of_content == ContentType.SERIES.value: 
     genre_options = [SeriesGenre.ANIME.value, SeriesGenre.OTHER.value]
 else:
-    genre_options = [BookGenre.THRILLER.value, BookGenre.MYSTERY.value, BookGenre.MYSTERY.value]
+    genre_options = [BookGenre.THRILLER.value, BookGenre.ROMANCE.value, BookGenre.MYSTERY.value]
 genre = st.selectbox("Select Genre:", genre_options)
 rating = st.slider("Rating", 0.0, 10.0, 5.0)
 date = st.text_area("Date Watched", "No Data")
