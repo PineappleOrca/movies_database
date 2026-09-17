@@ -157,10 +157,10 @@ def move_wish_to_current(content_name: str)->None:
         WHERE title = ? 
         """
         status = WatchStatus.CURRENT.value
-    else:
+    elif content_type[0] == ContentType.MOVIE.value:
         query = """
         UPDATE movies 
-        SET watch_status = 'Watched', times_watched = 1
+        SET watch_status = 'Watched', times_watched = 1, episodes_watched = 1
         WHERE title = ? 
         """ 
         status = WatchStatus.WATCHED.value
@@ -171,7 +171,7 @@ def move_wish_to_current(content_name: str)->None:
         conn.commit()
         logging.info(f"Successfully updated '{content_name}'. New status: {status}!")
     except sqlite3.Error as e:
-        logging.info(f"An error has occurred: {e}")
+        logging.error(f"An error has occurred: {e}")
         conn.rollback() # Rollback changes if update fails
     finally:
         conn.close()
