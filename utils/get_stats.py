@@ -74,3 +74,22 @@ def get_most_watched_movie_count()->int:
             return df['times_watched'].iloc[0] if not df.empty else 0
     except:
         return 0
+
+def get_movies_watched_this_year() -> int:
+    '''
+    Docstring for get_movies_watched_this_year
+
+    :return: Returns the number of movies watched this year
+    :rtype: int
+    '''
+    try:
+        with sqlite3.connect(DB_NAME) as conn:
+            query = """
+            SELECT SUM(times_watched) 
+            FROM movies
+            WHERE strftime('%Y', event_date) = strftime('%Y', 'now') AND content_type = 'Movie' AND watch_status = 'Watched';
+            """
+            movies_watched = pd.read_sql_query(query, conn)
+            return movies_watched.iloc[0,0]
+    except:
+        return 0

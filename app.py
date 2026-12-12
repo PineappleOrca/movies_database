@@ -1,6 +1,6 @@
 import streamlit as st
 from db import get_last_watched, check_exists, create_table
-from utils.get_stats import get_most_watched_movie, get_total_watched_episodes, get_most_watched_movie_count
+from utils.get_stats import get_most_watched_movie, get_total_watched_episodes, get_most_watched_movie_count, get_movies_watched_this_year
 from utils.get_dataframes import get_currently_watching, get_watch_status_list, get_watch_status_df
 from utils.update_dataframes import update_content_episode_watched, move_wish_to_current, edit_wish_list
 from utils.classes import ContentType, WatchStatus
@@ -31,6 +31,7 @@ if __name__ == "__main__":
     st.write(f"Last Series Watched: {get_last_watched(ContentType.SERIES.value) }")
     st.write(f"Most Frequently Watched Movie: {get_most_watched_movie()} a total of {get_most_watched_movie_count()} times!!!")
     st.write(f"Total Episodes Watched (All Series Anime + Other): {get_total_watched_episodes()}")
+    st.write(f"Total Number of Movies Watched This year: {get_movies_watched_this_year()}")
 
     # Display the dataframe for series in progress
     st.title("Currently Watching")
